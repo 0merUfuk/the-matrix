@@ -1,4 +1,4 @@
-**Version**: 2.2
+**Documentation version**: 2.2
 **Created**: 2026-03-12
 **Last Updated**: 2026-08-10
 **Authors:** Ömer Ufuk
@@ -32,12 +32,7 @@ brew tap 0merUfuk/thematrix
 brew install neo morp oracle trinity
 ```
 
-Prefer not to use the command line? Install The Matrix app instead. It brings the four tools with it and runs in your browser:
-
-```bash
-brew install 0merUfuk/thematrix/matrix
-brew services start matrix       # keeps it running; then open http://127.0.0.1:7474
-```
+The browser-based Matrix app is present in the source tree but is not part of the v1.9.0 release or the Homebrew tap. The installation commands above apply to the four released CLI tools.
 
 Then in any project:
 
@@ -59,7 +54,7 @@ Binaries land in `bin/`. Add it to your `PATH` or copy the binaries elsewhere on
 
 ### With `go install`
 
-Requires Go 1.26.10+:
+Requires Go 1.26.11+:
 
 ```bash
 go install github.com/0merUfuk/the-matrix/cmd/neo@latest
@@ -240,3 +235,5 @@ Key design decisions:
 ## License
 
 MIT
+
+See [release scope](CLOSURE.md).
