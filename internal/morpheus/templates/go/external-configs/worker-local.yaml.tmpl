@@ -1,0 +1,25 @@
+app:
+  env: local
+  port: {{ .WorkerPort }}
+
+database:
+  host: localhost
+  port: 5432
+  user: "${DATABASE_USER:{{ .ServiceName }}}"
+  password: "${DATABASE_PASSWORD:dev_password}"
+  name: "${DATABASE_NAME:{{ .ServiceName }}_db}"
+  ssl-mode: disable
+{{ if .HasRedis }}
+redis:
+  addr: localhost:6379
+  password: ""
+  db: 0
+  max-retries: 3
+  dial-timeout: 5
+  read-timeout: 3
+  write-timeout: 3
+  pool-size: 10
+{{ end }}{{ if .HasRabbitMQ }}
+rabbitmq:
+  url: "${RABBITMQ_URL:amqp://{{ .ServiceName }}:dev_password@localhost:5672/}"
+{{ end }}
